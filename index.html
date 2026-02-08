@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Propose Day ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== BODY ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 5;
+}
+
+h1 {
+  color: #e6005c;
+}
+
+img.main {
+  width: 100%;
+  border-radius: 15px;
+  margin: 15px 0;
+}
+
+/* ===== POEM ===== */
+#poem {
+  display: none;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 60px;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d79;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  position: absolute;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  color: #ff4d79;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* ===== FLOATING IMAGES ===== */
+.floating-img {
+  position: fixed;
+  width: 120px;
+  border-radius: 15px;
+  opacity: 0.85;
+  animation: floatImg 6s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes floatImg {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== SPARKLES ===== */
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: sparkleMove 3s linear infinite;
+  z-index: 1;
+}
+
+@keyframes sparkleMove {
+  0% {
+    transform: scale(0) translateY(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2) translateY(-120vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 FLOATING IMAGES -->
+<img src="float1.jpg" class="floating-img" style="top:10%; left:5%;">
+<img src="float2.jpg" class="floating-img" style="top:20%; right:8%;">
+<img src="float3.jpg" class="floating-img" style="bottom:25%; left:10%;">
+<img src="float4.jpg" class="floating-img" style="bottom:15%; right:12%;">
+<img src="float5.jpg" class="floating-img" style="top:50%; left:2%;">
+
+<!-- 💖 MAIN CARD -->
+<div class="card">
+  <h1>Happy Propose Day 💖</h1>
+
+  <div id="poem">
+    o matter how many times we argue or misunderstand each other, one thing will never change—I will never stop loving you. Even on the days when words hurt or silence feels heavy, my heart still chooses you, again and again.<br>
+
+I don’t believe in giving up when things get hard. I believe in us. In growing together, healing together, and holding on even when it’s not easy. You are not just someone I love you are someone I want to fight for, always.<br>
+
+I want to spend my today with you, dreaming and smiling. I want my tomorrow with you, building and believing. And I want my entire life with you—through every phase, every challenge, every joy.<br>
+    <br><br>
+    <b>Garima, I choose you. Today. Tomorrow. Forever. 💍❤️</b>
+  </div>
+
+  <img src="garima.jpg" alt="Garima" class="main">
+
+  <h2>Will you be mine forever? 💞</h2>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">YES ❤️</button>
+    <button id="no" onmouseover="moveNo()">NO 😜</button>
+  </div>
+</div>
+
+<!-- 🎶 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ✨ SCRIPT -->
+<script>
+function yesClicked() {
+  const music = document.getElementById("bgMusic");
+  music.play().catch(()=>{});
+
+  document.getElementById("poem").style.display = "block";
+  document.getElementById("yes").innerText = "She Said YES 💍❤️";
+  document.getElementById("no").style.display = "none";
+
+  startHearts();
+  startSparkles();
+  confettiBlast();
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("no");
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+
+function startSparkles() {
+  setInterval(() => {
+    const sp = document.createElement("div");
+    sp.className = "sparkle";
+    sp.style.left = Math.random() * 100 + "vw";
+    sp.style.top = "100vh";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 3000);
+  }, 200);
+}
+
+function confettiBlast() {
+  for (let i = 0; i < 80; i++) {
+    const conf = document.createElement("div");
+    conf.style.position = "fixed";
+    conf.style.width = "8px";
+    conf.style.height = "8px";
+    conf.style.background =
+      ["#ff4d79","#ffd700","#00e6e6","#8a2be2"]
+      [Math.floor(Math.random()*4)];
+    conf.style.left = "50%";
+    conf.style.top = "50%";
+    conf.style.opacity = 1;
+    conf.style.transform = "translate(-50%, -50%)";
+    conf.style.transition = "all 1.2s ease-out";
+    document.body.appendChild(conf);
+
+    setTimeout(() => {
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.top = Math.random() * 100 + "vh";
+      conf.style.opacity = 0;
+    }, 50);
+
+    setTimeout(() => conf.remove(), 1300);
+  }
+}
+</script>
+
+</body>
+</html>
